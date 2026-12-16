@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provenova · A shelved concept for quantum provenance</title>
+  <meta name="description" content="How fast are quantum computers really improving? Plain-English trends from published experiments, real calibration records and independent benchmarks — every number sourced. Plus open tools to make your own quantum results verifiable.">
+  <link rel="canonical" href="https://provenova.benrichardson.dev/">
+  <meta property="og:site_name" content="Provenova">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Provenova · A shelved concept for quantum provenance">
+  <meta property="og:description" content="How fast are quantum computers really improving? Plain-English trends from published experiments, real calibration records and independent benchmarks — every number sourced. Plus open tools to make your own quantum results verifiable.">
+  <meta property="og:url" content="https://provenova.benrichardson.dev/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+  </style>
+  
+<style>.shelf{background:#1e1b4b;color:#e0e7ff;font:500 14px/1.45 ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}.shelf .in{max-width:72rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}.shelf b{color:#fff}.shelf a{color:#a5b4fc;text-decoration:underline;text-underline-offset:2px}.shelf-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid #ffffff4d;border-radius:99px;padding:2px 9px;color:#fff}</style></head>
+<body class="h-full bg-slate-50 text-slate-800 antialiased"><div class="shelf" role="note"><div class="in"><span class="shelf-tag">Shelved concept</span><span><b>Provenova was built, then shelved.</b> Other players in this space are more deeply entrenched, so it stays a concept.</span><a href="/#shelved">Why</a><a href="https://lab.benrichardson.dev/?type=product">More of Ben’s products</a></div></div>
+  
+  
+  <nav class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center gap-4">
+      <a href="/" class="flex items-center gap-2 font-semibold text-slate-900 shrink-0">
+        
+
+
+<svg width="26" height="26" viewBox="0 0 32 32" fill="none"
+     xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Provenova">
+  <defs>
+    <linearGradient id="qlmark" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <path d="M16 1 L28.99 8.5 L28.99 23.5 L16 31 L3.01 23.5 L3.01 8.5 Z"
+        fill="url(#qlmark)" stroke="url(#qlmark)" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="16" cy="16" rx="9.5" ry="3.8" transform="rotate(-27 16 16)"
+           fill="none" stroke="#fff" stroke-width="1.5" opacity="0.85"/>
+  <line x1="16" y1="16" x2="24" y2="12" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="8" cy="20" r="1.6" fill="#fff" opacity="0.5"/>
+  <circle cx="16" cy="16" r="1.7" fill="#fff"/>
+  <circle cx="24" cy="12" r="2.4" fill="#fff"/>
+</svg>
+
+        <span>Provenova</span>
+      </a>
+      <div class="hidden lg:flex items-center gap-1 text-sm text-slate-600">
+        
+        <a href="/tracker/" class="px-2 py-1 rounded hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap">Tracker</a>
+        
+        <a href="https://github.com/ben-gy/provenova/tree/main/server/app/web/docs" class="px-2 py-1 rounded hover:bg-slate-100 hover:text-slate-900 whitespace-nowrap">Docs</a>
+        
+        
+      </div>
+      <div class="ml-auto hidden lg:flex items-center gap-3 text-sm">
+        
+          <a href="https://github.com/ben-gy/provenova" class="text-slate-600 hover:text-slate-900">GitHub</a>
+          <a href="/#shelved" class="rounded-md bg-indigo-600 text-white px-3 py-1.5 font-medium hover:bg-indigo-700 whitespace-nowrap">Why it was shelved</a>
+        
+      </div>
+      <button type="button" class="ml-auto lg:hidden inline-flex items-center justify-center rounded p-2 text-slate-600 hover:bg-slate-100"
+              aria-label="Menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white px-4 py-3">
+      <div class="flex flex-col gap-0.5 text-sm">
+        
+        <a href="/tracker/" class="rounded px-2 py-2 text-slate-700 hover:bg-slate-100">Tracker</a>
+        
+        <a href="https://github.com/ben-gy/provenova/tree/main/server/app/web/docs" class="rounded px-2 py-2 text-slate-700 hover:bg-slate-100">Docs</a>
+        
+        
+        <div class="my-1 border-t border-slate-100"></div>
+        
+          <a href="https://github.com/ben-gy/provenova" class="rounded px-2 py-2 text-slate-700 hover:bg-slate-100">GitHub</a>
+          <a href="/#shelved" class="mt-1 rounded-md bg-indigo-600 px-2 py-2 text-center font-medium text-white hover:bg-indigo-700">Why it was shelved</a>
+        
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    
+
+
+
+
+
+<!-- Hero -->
+<section class="-mx-4 rounded-none bg-gradient-to-br from-indigo-50 via-white to-white px-4 py-10 sm:px-8 sm:py-14">
+  <div class="grid items-start gap-10 lg:grid-cols-2">
+    <div>
+      <span class="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-indigo-200 bg-white px-3 py-1 text-xs font-medium text-indigo-700">
+        <span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Independent · Open data · Every number sourced
+      </span>
+      <h1 class="mt-4 text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+        Quantum computing progress, with the receipts.
+      </h1>
+      <p class="mt-4 max-w-xl text-lg leading-relaxed text-slate-600">
+        How fast are quantum computers really improving, and how far are they from being useful?
+        Provenova answers in plain English from public evidence: published experiments, real
+        calibration records from cloud machines and independent benchmarks, each labelled by how
+        much it can be trusted.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="/tracker/" class="rounded-md bg-indigo-600 px-5 py-2.5 font-medium text-white hover:bg-indigo-700">See the tracker</a>
+        <a href="#shelved" class="rounded-md border border-slate-300 bg-white px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50">Why it was shelved</a>
+      </div>
+      <p class="mt-5 max-w-xl text-sm text-slate-500">
+        Running your own experiments? <a href="#researchers" class="font-medium text-indigo-600 hover:underline">Make your results verifiable</a>
+        with the same open provenance format.
+      </p>
+    </div>
+
+    <!-- Live headline numbers from the tracker -->
+    <div class="grid gap-3 sm:grid-cols-2">
+      
+      <a href="/tracker/" class="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
+        <div class="text-xs font-semibold text-slate-500">Errors are falling fast</div>
+        <div class="mt-2 text-3xl font-bold tracking-tight text-slate-900">3,600×</div>
+        <div class="mt-1 text-xs leading-snug text-slate-600">lower two-qubit error than the first experiments</div>
+        <div class="mt-2 text-[11px] text-slate-400">Published experiments</div>
+      </a>
+      
+      <a href="/tracker/" class="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
+        <div class="text-xs font-semibold text-slate-500">Error correction has started to work</div>
+        <div class="mt-2 text-3xl font-bold tracking-tight text-slate-900">2024</div>
+        <div class="mt-1 text-xs leading-snug text-slate-600">first surface code that improved as it grew</div>
+        <div class="mt-2 text-[11px] text-slate-400">Published experiments</div>
+      </a>
+      
+      <a href="/tracker/" class="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
+        <div class="text-xs font-semibold text-slate-500">Cloud machines are improving too</div>
+        <div class="mt-2 text-3xl font-bold tracking-tight text-slate-900">7.8×</div>
+        <div class="mt-1 text-xs leading-snug text-slate-600">lower typical two-qubit error on IBM&#39;s cloud fleet, 2019–2026</div>
+        <div class="mt-2 text-[11px] text-slate-400">Device calibration</div>
+      </a>
+      
+      <a href="/tracker/" class="group rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow-md">
+        <div class="text-xs font-semibold text-slate-500">Still far from breaking encryption</div>
+        <div class="mt-2 text-3xl font-bold tracking-tight text-slate-900">&lt;1M</div>
+        <div class="mt-1 text-xs leading-snug text-slate-600">qubits needed to break RSA-2048 (2025 estimate). The largest IBM chip in this record has 156.</div>
+        <div class="mt-2 text-[11px] text-slate-400">Resource estimate</div>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- Ways in -->
+<section class="mt-12 grid gap-4 md:grid-cols-3">
+  
+  
+  <a href="/tracker/" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+</div>
+    <div class="mt-3 font-semibold text-slate-900">The tracker</div>
+    <p class="mt-1 text-sm leading-relaxed text-slate-600">Is it getting better, and how far is it from useful? Long-run trends from public data, explained.</p>
+    <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">See the trends →</div>
+  </a>
+  
+  <div class="rounded-xl border border-slate-200 bg-white p-5">
+    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"/></svg>
+</div>
+    <div class="mt-3 font-semibold text-slate-900">The hardware</div>
+    <p class="mt-1 text-sm leading-relaxed text-slate-600">Every machine in the record, with its dated history, independent benchmarks and how it compares.</p></div>
+  
+  <a href="#researchers" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+    <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+</div>
+    <div class="mt-3 font-semibold text-slate-900">For researchers</div>
+    <p class="mt-1 text-sm leading-relaxed text-slate-600">Bind your own runs to the exact hardware state that produced them, and publish results anyone can verify.</p>
+    <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">How it works →</div>
+  </a>
+  
+</section>
+
+<!-- For researchers -->
+<section class="mt-16" id="researchers">
+  <div class="text-xs font-semibold uppercase tracking-wide text-indigo-600">For researchers</div>
+  <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900">Make your own results verifiable</h2>
+  <p class="mt-2 max-w-3xl text-slate-600">
+    The tracker can only be as good as the evidence behind it. Provenova's open-source SDK binds every
+    run to the exact calibration and hardware state that produced it, so a result is
+    <b class="font-semibold text-slate-800">reproducible, comparable, citable and auditable</b> across
+    IBM, IonQ, Braket, Azure and simulators. There are no paid plans, and it works offline.
+  </p>
+  <div class="mt-5 flex flex-wrap items-center gap-3">
+    <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/getting-started.md" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">Read the quickstart</a>
+    <code class="mono rounded-md bg-slate-900 px-3 py-2 text-sm text-slate-100">pip install provenova</code>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="mt-8">
+  <h2 class="text-center text-xl font-bold tracking-tight text-slate-900">From a run to an audit-ready result</h2>
+  <p class="mx-auto mt-2 max-w-2xl text-center text-slate-500">Four steps, all built on one immutable, hash-chained record.</p>
+  <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    
+    
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">1</div>
+      <div class="mt-3 font-semibold text-slate-900">Capture</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Wrap your job with @ql.capture. The circuit, backend, calibration and result are recorded locally — offline, no account.</p>
+    </div>
+    
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">2</div>
+      <div class="mt-3 font-semibold text-slate-900">Reproduce</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Re-run against a drifted device state and score how much changed, with a Hellinger fidelity and a plain-language verdict.</p>
+    </div>
+    
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">3</div>
+      <div class="mt-3 font-semibold text-slate-900">Publish</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Turn any run into a public, citable Result Card with a permanent persistent identifier — plus an optional DOI via Zenodo — provenance hash and embeddable badges.</p>
+    </div>
+    
+    <div class="rounded-xl border border-slate-200 bg-white p-5">
+      <div class="flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 text-sm font-bold text-white">4</div>
+      <div class="mt-3 font-semibold text-slate-900">Attest</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Map runs to standards like FAIR or IEEE P7131 and issue signed, publicly-verifiable attestations.</p>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Features / pillars -->
+<section class="mt-16">
+  <h2 class="text-2xl font-bold tracking-tight text-slate-900">Everything a result needs to be trusted</h2>
+  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    
+    
+    <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/core-concepts.md" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+</div>
+      <div class="mt-3 font-semibold text-slate-900">Immutable provenance</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">A Merkle run-hash binds circuit, backend, calibration and result into a tamper-evident, hash-chained ledger.</p>
+      <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">Learn more →</div>
+    </a>
+    
+    <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/reproduce-and-drift.md" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+</div>
+      <div class="mt-3 font-semibold text-slate-900">Reproduce &amp; drift</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Deterministic drift profiles + Hellinger / TVD scoring show exactly why a result changed.</p>
+      <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">Learn more →</div>
+    </a>
+    
+    <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/result-cards-and-badges.md" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/></svg>
+</div>
+      <div class="mt-3 font-semibold text-slate-900">Citable result cards</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Public cards with a persistent identifier — plus an optional DOI via Zenodo — citations (BibTeX/RIS) and shields.io-style badges.</p>
+      <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">Learn more →</div>
+    </a>
+    
+    <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/compliance.md" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
+</div>
+      <div class="mt-3 font-semibold text-slate-900">Compliance &amp; attestations</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">Evidence auto-collected from your runs; issue Ed25519-signed, revocable attestations.</p>
+      <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">Learn more →</div>
+    </a>
+    
+    <a href="/tracker/" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/></svg>
+</div>
+      <div class="mt-3 font-semibold text-slate-900">Cross-vendor corpus</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">A dated, public calibration and benchmark history behind the tracker and leaderboard.</p>
+      <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">Learn more →</div>
+    </a>
+    
+    <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/capturing-runs.md" class="group rounded-xl border border-slate-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-md">
+      <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600"><svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:middle"><path d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"/></svg>
+</div>
+      <div class="mt-3 font-semibold text-slate-900">Vendor-neutral SDK</div>
+      <p class="mt-1 text-sm leading-relaxed text-slate-600">One @ql.capture decorator; pluggable connectors for IBM, IonQ, Braket, Azure &amp; simulators.</p>
+      <div class="mt-3 text-sm font-medium text-indigo-600 group-hover:underline">Learn more →</div>
+    </a>
+    
+  </div>
+</section>
+
+<!-- Who it's for -->
+<section class="mt-16">
+  <h2 class="text-2xl font-bold tracking-tight text-slate-900">Built for how you work</h2>
+  <div class="mt-6 grid gap-4 lg:grid-cols-3">
+    
+    
+    <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
+      <div class="text-lg font-semibold text-slate-900">Researchers</div>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Make results reproducible and citable. Publish a Result Card with a citable identifier and prove it hasn&#39;t changed.</p>
+    </div>
+    
+    <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
+      <div class="text-lg font-semibold text-slate-900">Labs &amp; teams</div>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Compliance frameworks, signed attestations and a public Trust Center to share your posture, all included.</p>
+    </div>
+    
+    <div class="flex flex-col rounded-xl border border-slate-200 bg-white p-6">
+      <div class="text-lg font-semibold text-slate-900">Self-hosters</div>
+      <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">Run the whole server on your own infrastructure, production included, under its source-available license.</p>
+      <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/deployment.md" class="mt-4 text-sm font-medium text-indigo-600 hover:underline">Self-hosting guide →</a>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Developer strip -->
+<section class="mt-16 grid items-center gap-8 rounded-2xl bg-slate-900 p-6 sm:p-8 lg:grid-cols-2">
+  <div>
+    <div class="text-xs font-semibold uppercase tracking-wide text-indigo-300">For developers</div>
+    <h2 class="mt-2 text-2xl font-bold tracking-tight text-white">One decorator. Any backend. Fully offline.</h2>
+    <p class="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+      Capture runs from your existing code with no rewrites, inspect them with the <code class="mono">ql</code>
+      CLI, and push to a hosted or self-hosted server when you're ready. The provenance format is open and
+      verifies its own hash without us.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-3 text-sm">
+      <a href="https://github.com/ben-gy/provenova/tree/main/server/app/web/docs" class="rounded-md bg-white/10 px-4 py-2 font-medium text-white hover:bg-white/20">Browse the docs</a>
+      <a href="https://github.com/ben-gy/provenova" class="rounded-md px-4 py-2 font-medium text-indigo-300 hover:text-indigo-200">GitHub →</a>
+    </div>
+  </div>
+  <pre class="mono overflow-x-auto rounded-lg bg-black/40 p-4 text-xs leading-relaxed text-slate-100"><code>import provenova as ql
+from qiskit_aer import AerSimulator
+
+@ql.capture(project="bell")
+def run():
+    return AerSimulator().run(qc, shots=4096)
+
+# $ ql list
+# $ ql reproduce &lt;id&gt; --days 90 --profile bad_day
+# $ ql push</code></pre>
+</section>
+
+<!-- Final CTA -->
+<section id="shelved" class="mt-16 scroll-mt-24 rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-700 p-8 sm:p-12">
+  <h2 class="text-center text-2xl font-bold tracking-tight text-white sm:text-3xl">Why Provenova was shelved</h2>
+  <div class="mx-auto mt-5 max-w-2xl space-y-4 text-left text-base leading-relaxed text-indigo-100">
+    <p>Provenova started in July 2026 as a system of record for quantum computing: an open SDK that tied each run to the exact calibration and hardware state that produced it, so a result could be reproduced, compared, cited and audited. In October 2026 it added a plain-English tracker of how fast quantum computers are improving, built from published experiments, calibration records and independent benchmarks.</p>
+    <p>It was shelved in December 2026. Building it was an excellent way to learn about provenance and quantum technology, but other players in this space are more deeply entrenched.</p>
+    <p>The tracker on this site is the page as it stood when Provenova was shelved, with its data from 16 December 2026. The code is still on GitHub.</p>
+  </div>
+  <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+    <a href="https://lab.benrichardson.dev/?type=product" class="rounded-md bg-white px-5 py-2.5 font-semibold text-indigo-700 hover:bg-indigo-50">More of Ben’s products</a>
+    <a href="https://github.com/ben-gy/provenova" class="px-3 py-2.5 font-medium text-indigo-100 hover:text-white">Code on GitHub →</a>
+  </div>
+</section>
+
+
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-4 py-10 text-xs text-slate-400 border-t border-slate-200 mt-8">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span>Provenova — quantum progress, with the receipts.</span>
+      <a href="/tracker/" class="hover:text-slate-600">Tracker</a>
+      <a href="https://github.com/ben-gy/provenova/tree/main/server/app/web/docs" class="hover:text-slate-600">Docs</a>
+      <a href="https://github.com/ben-gy/provenova/blob/main/server/app/web/docs/licensing.md" class="hover:text-slate-600">License</a>
+      <a href="https://github.com/ben-gy/provenova" class="hover:text-slate-600">GitHub</a>
+      <a href="https://pypi.org/project/provenova/" class="hover:text-slate-600">PyPI</a>
+      <a href="https://lab.benrichardson.dev/?type=product" class="hover:text-slate-600">More of Ben’s products</a>
+      
+    </div>
+  </footer>
+</body>
+</html>
